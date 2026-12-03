@@ -26,8 +26,8 @@ GROUP BY  P1.dni
 
 * ¿Qué se obtiene cómo resultado?
 
-Por cada dni de una persona que tenga cargado un progenitor y un abuelo de sexo 'MASCULINO', devuelve la cantidad de progenitores distintos (P2.id) asociados a ese DNI que cumplen esa condición (quienes no tengan padre, abuelo o cuyo abuelo no sea masculino quedan afuera por los INNER JOIN). 
-Nota: si cada persona tiene una sola fila y un DNI único, ese conteo dará siempre 1. Sólo sería mayor a 1 si hubiera DNIs repetidos entre distintas personas o más de un registro por individuo (por ejemplo, una fila por padre y otra por madre).
+Por cada dni de una persona que tenga cargado un progenitor y un abuelo de sexo 'MASCULINO', devuelve la cantidad de progenitores distintos (P2.id) asociados a ese DNI que cumplen esa condición (quienes no tengan padre, abuelo o cuyo abuelo no sea masculino quedan afuera por los JOIN). 
+Si cada persona tiene una sola fila y un DNI único, ese conteo dará siempre 1. Sólo sería mayor a 1 si hubiera DNIs repetidos entre distintas personas o más de un registro por individuo (por ejemplo, una fila por padre y otra por madre).
 
 * ¿Quiénes son P1, P2 y P3?
 P1 es la persona base (nieto o nieta), P2 es su progenitor (padre o madre) y P3 es su abuelo varón excluyente (el padre de P2).
