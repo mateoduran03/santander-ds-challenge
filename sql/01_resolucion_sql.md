@@ -9,3 +9,27 @@ Se eligió este criterio para evitar sesgos según el día en que se ejecute la 
 ### Consideraciones de optimización (punto EXTRA)
 
 - **Recorte temprano de `Compra`:** se filtra la tabla de entrada a los últimos 60 días comparando `fecha_compra` directamente. De esta manera reduje a una las consultas a Compra.
+
+
+
+
+### sql-2) Explicar el resultado de la siguiente query
+
+```sql
+SELECT P1.dni, COUNT(DISTINCT(P2.id))
+FROM Persona P1
+JOIN Persona P2 on P1.id_padre = P2.id
+JOIN  Persona P3 on P2.id_padre = P3.id
+WHERE  P3.sexo = 'MASCULINO'
+GROUP BY  P1.dni
+```
+
+* ¿Qué se obtiene cómo resultado?
+
+Por cada dni de una persona que tenga cargado un progenitor y un abuelo de sexo 'MASCULINO', devuelve la cantidad de progenitores distintos (P2.id) asociados a ese DNI que cumplen esa condición (quienes no tengan padre, abuelo o cuyo abuelo no sea masculino quedan afuera por los INNER JOIN). 
+Nota: si cada persona tiene una sola fila y un DNI único, ese conteo dará siempre 1. Sólo sería mayor a 1 si hubiera DNIs repetidos entre distintas personas o más de un registro por individuo (por ejemplo, una fila por padre y otra por madre).
+
+* ¿Quiénes son P1, P2 y P3?
+P1 es la persona base (nieto o nieta), P2 es su progenitor (padre o madre) y P3 es su abuelo varón excluyente (el padre de P2).
+
+* (EXTRA) Si supiera que la tabla `Persona` se carga completa todos los días del año, cada día teniendo una foto guardada con una valor distinto dentro de una variable llamada `partition_date`. Por ej: uno puede consultar todos los ids de la fecha 2021-05-27 o de la fecha que quiera. ¿Cambiaría algo la siguiente query si quisiera obtener el mismo resultado para la última fecha disponible?
