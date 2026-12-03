@@ -1,5 +1,7 @@
 # Desafío Técnico Data Science
 
+https://mateoduran03.github.io/santander-ds-challenge/notebooks/02_desafio_ml.html
+
 **Autor:** Mateo Durán  
 Resolución integral del desafío técnico compuesto por una etapa de modelado y consultas en **SQL** y un flujo completo de **Machine Learning** orientado a predecir la intención de compra en sesiones de e-commerce.
 
