@@ -8790,7 +8790,7 @@ F1 en TEST:  0.6601
 <li><strong>Existe un <em>overfitting</em> moderado y controlado en entrenamiento:</strong> la brecha entre <code>Train</code> (<code>F1 = 0,7657</code>) y validación cruzada (<code>F1 = 0,6600</code>) es esperable para un ensamble de árboles, pero no compromete la generalización, ya que el rendimiento en <code>Test</code> (<code>F1 = 0,6601</code>) replica exactamente al de validación cruzada.</li>
 </ul>
 <h3 id="Considerar">Considerar<a class="anchor-link" href="#Considerar">¶</a></h3><ul>
-<li><strong>Dependencia de <code>PageValues</code> en producción:</strong> como esta variable concentra el 68,2% del peso del modelo, conviene monitorear que su medición no se degrade ante cambios en el sitio web. Además, para predecir intención de compra al inicio de la sesión (cuando <code>PageValues</code> todavía vale <code>0</code>), sería útil evaluar un modelo alternativo que no dependa de esta señal.</li>
+<li><strong>Dependencia de <code>PageValues</code> en producción:</strong> como esta variable concentra el 68,2% del peso del modelo, conviene monitorear que su medición no se degrade ante cambios en el sitio web. Además, como <code>PageValues</code> refleja el recorrido por páginas cercanas a la compra, si en producción se quisiera predecir la intención apenas el usuario ingresa al sitio (cuando todavía vale <code>0</code>), sería útil evaluar un modelo alternativo que no dependa de esta señal.</li>
 </ul>
 </div>
 </div>
